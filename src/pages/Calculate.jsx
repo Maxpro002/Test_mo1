@@ -3,10 +3,7 @@ import { Alert, Button, Card, Form, InputNumber, Typography } from 'antd';
 
 const { Title } = Typography;
 
-export default function Calculate() {
-  const [radius, setRadius] = useState(null);
-  const [height, setHeight] = useState(null);
-  const [result, setResult] = useState(null);
+export default function Calculate({ radius, setRadius, height, setHeight, result, setResult }) {
   const [error, setError] = useState('');
 
   useEffect(() => {

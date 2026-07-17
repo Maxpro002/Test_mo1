@@ -14,6 +14,9 @@ function AppShell() {
   const location = useLocation();
   const screens = Grid.useBreakpoint();
   const [open, setOpen] = React.useState(false);
+  const [radius, setRadius] = React.useState(null);
+  const [height, setHeight] = React.useState(null);
+  const [result, setResult] = React.useState(null);
   const {
     token: { colorBgContainer, colorPrimary },
   } = theme.useToken();
@@ -63,7 +66,19 @@ function AppShell() {
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/calculate" element={<Calculate />} />
+            <Route
+              path="/calculate"
+              element={
+                <Calculate
+                  radius={radius}
+                  setRadius={setRadius}
+                  height={height}
+                  setHeight={setHeight}
+                  result={result}
+                  setResult={setResult}
+                />
+              }
+            />
             <Route path="/fetch-api" element={<FetchApi />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
